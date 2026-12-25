@@ -80,17 +80,17 @@ app:
       table_name: "secure_rag_vector_store"
     chat:
       provider: "${APP_AI_CHAT_PROVIDER:ollama}"
-      model: "${APP_AI_CHAT_MODEL:llama3.2:3b}"
+      model: "${APP_AI_CHAT_MODEL:gemma-4-26B-A4B-it-ultra-uncensored-heretic.i1-Q6_K.gguf}"
     translator:
       provider: "${APP_AI_TRANSLATOR_PROVIDER:ollama}"
-      model: "${APP_AI_TRANSLATOR_MODEL:zongwei/gemma3-translator:4b}"
+      model: "${APP_AI_TRANSLATOR_MODEL:gemma-4-26B-A4B-it-ultra-uncensored-heretic.i1-Q6_K.gguf}"
       chunk-size: "${APP_AI_TRANSLATOR_CHUNK_SIZE:150}"
     embedding:
       provider: "${APP_AI_EMBEDDING_PROVIDER:ollama}"
-      model: "${APP_AI_EMBEDDING_MODEL:mxbai-embed-large}"
+      model: "${APP_AI_EMBEDDING_MODEL:qwen3-embedding:0.6b}"
     image-extraction:
       provider: "${APP_AI_IMAGE_EXTRACTION_PROVIDER:ollama}"
-      model: "${APP_AI_IMAGE_EXTRACTION_MODEL:llava:7b}"
+      model: "${APP_AI_IMAGE_EXTRACTION_MODEL:gemma4:e4b}"
 
 vllm:
   chat:

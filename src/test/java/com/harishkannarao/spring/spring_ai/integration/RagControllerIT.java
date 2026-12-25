@@ -107,7 +107,8 @@ public class RagControllerIT extends AbstractBaseIT {
 
 		assertThat(aiResponse.statusCode()).isEqualTo(200);
 		assertThat(aiResponse.getBody().asPrettyString())
-			.containsIgnoringCase("tickets available")
+			.containsIgnoringCase("tickets")
+			.containsIgnoringCase("available")
 			.containsIgnoringCase("Avatar")
 			.containsIgnoringCase("weather")
 			.containsIgnoringCase("London")

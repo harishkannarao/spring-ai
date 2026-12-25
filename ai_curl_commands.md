@@ -186,7 +186,7 @@ EOF
 
 ```
 curl http://localhost:11434/api/embed -d '{
-  "model": "mxbai-embed-large",
+  "model": "qwen3-embedding:0.6b",
   "input": "Llamas are members of the camelid family"
 }'
 ```

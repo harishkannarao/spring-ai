@@ -7,6 +7,7 @@ import org.springframework.ai.ollama.OllamaEmbeddingModel;
 import org.springframework.ai.ollama.api.OllamaApi;
 import org.springframework.ai.ollama.api.OllamaChatOptions;
 import org.springframework.ai.ollama.api.OllamaEmbeddingOptions;
+import org.springframework.ai.ollama.api.ThinkOption;
 import org.springframework.ai.ollama.management.ModelManagementOptions;
 import org.springframework.ai.ollama.management.PullModelStrategy;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -39,6 +40,7 @@ public class OllamaConfiguration {
 				OllamaChatOptions.builder()
 					.model(ollamaChatModel)
 					.temperature(0.9)
+					.thinkOption(new ThinkOption.ThinkBoolean(false))
 // runs this model forever. default is 5 minutes
 //					.keepAlive("-1m")
 					.build()

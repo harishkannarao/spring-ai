@@ -21,15 +21,15 @@ Verify installation of docker engine and docker client using the commands
 
 ### Run a LLM with interactive mode
 
-    docker exec -it ollama-engine ollama run llama3.2:3b
+    docker exec -it ollama-engine ollama run gemma-4-26B-A4B-it-ultra-uncensored-heretic.i1-Q6_K.gguf
 
 ### Run a LLM with non-interactive mode and keep running the model forever
 
-    docker exec ollama-engine ollama run llama3.2:3b "Hi" --keepalive -1m
+    docker exec ollama-engine ollama run gemma-4-26B-A4B-it-ultra-uncensored-heretic.i1-Q6_K.gguf "Hi" --keepalive -1m
 
 ### Stop a LLM with non-interactive mode
 
-    docker exec ollama-engine ollama stop llama3.2:3b
+    docker exec ollama-engine ollama stop gemma-4-26B-A4B-it-ultra-uncensored-heretic.i1-Q6_K.gguf
 
 ### Stop Ollama engine
 

@@ -37,13 +37,11 @@ Restart dependencies
 
 ### Pull Ollama Models
 
-    ollama pull llama3.2:3b
+    ollama pull gemma-4-26B-A4B-it-ultra-uncensored-heretic.i1-Q6_K.gguf
 
-    ollama pull mxbai-embed-large
+    ollama pull qwen3-embedding:0.6b
 
-    ollama pull llava:7b
-
-    ollama pull zongwei/gemma3-translator:4b
+    ollama pull gemma4:e4b
 
 ### Build command
 
