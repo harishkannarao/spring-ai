@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 import org.springframework.web.util.ContentCachingResponseWrapper;
@@ -58,7 +57,7 @@ public class AccessLoggingFilter extends OncePerRequestFilter {
 					durationMs,
 					reqBody,
 					resBody);
-			MDC.clear();
+
 			// Required: writes cached response bytes back to the actual client response
 			responseWrapper.copyBodyToResponse();
 		}
