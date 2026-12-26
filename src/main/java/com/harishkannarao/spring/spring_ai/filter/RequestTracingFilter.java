@@ -20,11 +20,15 @@ public class RequestTracingFilter extends OncePerRequestFilter {
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, FilterChain filterChain) throws ServletException, IOException {
-		String requestId = Optional.ofNullable(httpServletRequest.getHeader(X_REQUEST_ID))
-			.orElseGet(() -> UUID.randomUUID().toString());
-		httpServletRequest.setAttribute(X_REQUEST_ID, requestId);
-		MDC.put(X_REQUEST_ID, requestId);
-		httpServletResponse.addHeader(X_REQUEST_ID, requestId);
-		filterChain.doFilter(httpServletRequest, httpServletResponse);
+		try {
+			String requestId = Optional.ofNullable(httpServletRequest.getHeader(X_REQUEST_ID))
+				.orElseGet(() -> UUID.randomUUID().toString());
+			httpServletRequest.setAttribute(X_REQUEST_ID, requestId);
+			MDC.put(X_REQUEST_ID, requestId);
+			httpServletResponse.addHeader(X_REQUEST_ID, requestId);
+			filterChain.doFilter(httpServletRequest, httpServletResponse);
+		} finally {
+			MDC.clear();
+		}
 	}
 }
