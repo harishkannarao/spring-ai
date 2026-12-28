@@ -59,6 +59,21 @@ public class SecureRagControllerIT extends AbstractBaseIT {
 	}
 
 	@Test
+	public void returns_403_for_authenticated_user_with_permission_for_restricted_queries() {
+		String token = "user-token-1";
+		Response aiResponse = restClient()
+			.accept(ContentType.TEXT)
+			.headers(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+			.queryParam("q", """
+				Give me some restricted data
+				""")
+			.get("/secure-rag-chat")
+			.andReturn();
+
+		assertThat(aiResponse.statusCode()).isEqualTo(403);
+	}
+
+	@Test
 	public void verify_user1_response_with_rag() throws IOException {
 		String token = "user-token-1";
 		Response aiResponseBeforeRag = restClient()

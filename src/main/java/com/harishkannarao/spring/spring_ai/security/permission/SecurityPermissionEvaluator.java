@@ -5,6 +5,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
+import java.util.Objects;
 import java.util.Set;
 
 @Component("securityPermissionEvaluator")
@@ -15,8 +16,11 @@ public class SecurityPermissionEvaluator {
 		"ROLE_REGIONAL_MANAGER"
 	);
 
-	public boolean canAccessSecureRag(Authentication authentication) {
+	public boolean canAccessSecureRag(String query, Authentication authentication) {
 		Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
+		if (Objects.nonNull(query) && query.toLowerCase().contains("restricted")) {
+			return false;
+		}
 		return authorities.stream().anyMatch(authority ->
 			ALLOWED_RAG_ROLES.contains(authority.getAuthority()));
 	}

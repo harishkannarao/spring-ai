@@ -81,16 +81,16 @@ public class SecureRagController {
 	}
 
 	@GetMapping("/secure-rag-chat")
-	@PreAuthorize("@securityPermissionEvaluator.canAccessSecureRag(authentication)")
+	@PreAuthorize("@securityPermissionEvaluator.canAccessSecureRag(#query, authentication)")
 	public String chatWithRagWithTools(
 		HttpServletRequest httpServletRequest,
-		@RequestParam String q) {
+		@RequestParam("q") String query) {
 		UserDetails userDetails = authenticationHelper.getCurrentUsername(httpServletRequest);
-		log.info("User: {} Question {}", userDetails.getUsername(), q);
+		log.info("User: {} Query {}", userDetails.getUsername(), query);
 		Filter.Expression expression = expressionCreator.create(userDetails);
 		String documents = Objects.requireNonNull(vectorStore
 				.similaritySearch(SearchRequest.builder()
-					.query(q)
+					.query(query)
 					.topK(3) // number to top matching vector documents to retrieve
 					.filterExpression(expression)
 					.build()))
@@ -99,7 +99,7 @@ public class SecureRagController {
 			.collect(Collectors.joining(System.lineSeparator()));
 		log.info("RAG documents: {}", documents);
 		PromptTemplate promptTemplate = new PromptTemplate(questionTemplateResource);
-		promptTemplate.add("question", q);
+		promptTemplate.add("question", query);
 		promptTemplate.add("context", documents);
 		Message userMessage = promptTemplate.createMessage();
 		Message systemMessage = new SystemMessage(
