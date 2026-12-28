@@ -1,5 +1,6 @@
 package com.harishkannarao.spring.spring_ai.security;
 
+import com.harishkannarao.spring.spring_ai.security.helper.AuthenticationHelper;
 import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

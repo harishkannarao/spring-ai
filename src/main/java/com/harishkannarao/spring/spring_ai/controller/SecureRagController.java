@@ -2,7 +2,7 @@ package com.harishkannarao.spring.spring_ai.controller;
 
 import com.harishkannarao.spring.spring_ai.entity.InputSecureDocument;
 import com.harishkannarao.spring.spring_ai.repository.SecureRagVectorRepository;
-import com.harishkannarao.spring.spring_ai.security.AuthenticationHelper;
+import com.harishkannarao.spring.spring_ai.security.helper.AuthenticationHelper;
 import com.harishkannarao.spring.spring_ai.util.Constants;
 import com.harishkannarao.spring.spring_ai.util.ExpressionCreator;
 import jakarta.servlet.http.HttpServletRequest;
@@ -81,13 +81,7 @@ public class SecureRagController {
 	}
 
 	@GetMapping("/secure-rag-chat")
-	@PreAuthorize("""
-	hasAuthority('ROLE_USER')
-	or
-	hasAuthority('ROLE_STORE_MANAGER')
-	or
-	hasAuthority('ROLE_REGIONAL_MANAGER')
-	""")
+	@PreAuthorize("@securityPermissionEvaluator.canAccessSecureRag(authentication)")
 	public String chatWithRagWithTools(
 		HttpServletRequest httpServletRequest,
 		@RequestParam String q) {
